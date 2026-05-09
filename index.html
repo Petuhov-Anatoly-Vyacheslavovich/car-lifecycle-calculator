@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор Автомобильного Бюджета</title>
+    <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body>
+<div class="bg-animation"><div class="circle"></div><div class="circle"></div><div class="circle"></div></div>
+<div class="notification" id="notification"></div>
+
+<div class="container">
+    <header>
+        <div class="title">
+            <h1>🚗 Калькулятор авто</h1>
+            <p>Покупка, продажа, тюнинг и запчасти</p>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="buy">🚗 Покупка</button>
+        <button class="tab-btn" data-tab="sell">💸 Продажа</button>
+        <button class="tab-btn" data-tab="parts">🔧 Детали</button>
+    </div>
+
+    <!-- TAB: BUY -->
+    <div class="tab-content active" id="tab-buy">
+        <div class="main-grid">
+            <div>
+                <div class="card">
+                    <div class="card-title"><div class="icon icon-blue">💰</div>Стоимость и взнос</div>
+                    <div class="form-group">
+                        <label>Цена авто <span class="value-display" id="buy_priceDisplay">0 ₽</span></label>
+                        <div class="input-wrapper"><input type="number" id="buy_carPrice" placeholder="0" min="0" step="10000" class="has-suffix"><span class="suffix">₽</span></div>
+                        <div class="range-container"><input type="range" id="buy_carPriceRange" min="0" max="50000000" step="10000" value="0"><div class="range-labels"><span>0</span><span>50 млн</span></div></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Взнос <span class="value-display" id="buy_downPaymentDisplay">0 ₽</span></label>
+                            <div class="input-wrapper"><input type="number" id="buy_downPayment" placeholder="0" min="0" step="10000" class="has-suffix"><span class="suffix">₽</span></div>
+                            <div class="range-container"><input type="range" id="buy_downPaymentRange" min="0" max="50000000" step="10000" value="0"><div class="range-labels"><span>0</span><span id="buy_maxDownLabel">0</span></div></div>
+                        </div>
+                        <div class="form-group">
+                            <label>% от цены <span class="value-display" id="buy_downPercentDisplay">0%</span></label>
+                            <div class="range-container" style="margin-top: 32px;"><input type="range" id="buy_downPercent" min="0" max="90" step="1" value="0"><div class="range-labels"><span>0%</span><span>90%</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 24px;">
+                    <div class="card-title"><div class="icon icon-orange">🏦</div>Кредит</div>
+                    <div class="form-group"><label>Ставка <span class="value-display" id="buy_rateDisplay">0%</span></label><div class="range-container"><input type="range" id="buy_interestRate" min="0" max="30" step="0.1" value="0"><div class="range-labels"><span>0%</span><span>30%</span></div></div></div>
+                    <div class="form-group"><label>Срок <span class="value-display" id="buy_termDisplay">—</span></label><div class="range-container"><input type="range" id="buy_loanTerm" min="0" max="10" step="1" value="0"><div class="range-labels"><span>0</span><span>10 лет</span></div></div></div>
+                    <div class="form-group"><label>Тип платежа</label><select id="buy_paymentType"><option value="annuity">Аннуитетный</option><option value="diff">Дифференцированный</option></select></div>
+                </div>
+            </div>
+            <div>
+                <div class="card">
+                    <div class="card-title"><div class="icon icon-green">🛡️</div>Страхование</div>
+                    <div class="form-group"><label>ОСАГО</label><div class="input-wrapper"><input type="number" id="buy_osago" placeholder="0" min="0" step="500" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>КАСКО</label><div class="input-wrapper"><input type="number" id="buy_kasko" placeholder="0" min="0" step="1000" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="toggle-group" onclick="toggleOption('buy_kaskoToggle')"><div class="toggle-label">🛡️ Включить КАСКО</div><div class="toggle-switch"><input type="checkbox" id="buy_kaskoToggle"><span class="toggle-slider"></span></div></div>
+                    <div class="toggle-group" onclick="toggleOption('buy_lifeInsuranceToggle')"><div class="toggle-label">❤️ Страхование жизни</div><div class="toggle-price" id="buy_lifeInsuranceDisplay">0 ₽</div><div class="toggle-switch"><input type="checkbox" id="buy_lifeInsuranceToggle"><span class="toggle-slider"></span></div></div>
+                </div>
+                <div class="card" style="margin-top: 24px;">
+                    <div class="card-title"><div class="icon icon-purple">📋</div>Прочее</div>
+                    <div class="form-group"><label>Регистрация</label><div class="input-wrapper"><input type="number" id="buy_registration" placeholder="0" min="0" step="500" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>Доставка</label><div class="input-wrapper"><input type="number" id="buy_delivery" placeholder="0" min="0" step="1000" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>Комиссия</label><div class="input-wrapper"><input type="number" id="buy_commission" placeholder="0" min="0" step="1000" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>Налог (год)</label><div class="input-wrapper"><input type="number" id="buy_tax" placeholder="0" min="0" step="500" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>ТО (год)</label><div class="input-wrapper"><input type="number" id="buy_maintenance" placeholder="0" min="0" step="1000" class="has-suffix"><span class="suffix">₽</span></div></div>
+                </div>
+            </div>
+            <div class="card results-card" id="buy_resultsCard">
+                <div class="card-title"><div class="icon icon-red">📊</div>Результаты</div>
+                <div id="buy_placeholder" class="empty-state"><div class="icon">📝</div><p>Введите данные для расчёта покупки</p></div>
+                <div class="results-grid" id="buy_resultsGrid" style="display: none;"></div>
+                <div class="progress-section" id="buy_progressSection" style="display: none;"><div class="section-title">📈 Структура расходов</div><div class="progress-bar-container" id="buy_progressBar"></div><div class="progress-legend"><div class="legend-item"><div class="legend-dot price"></div>Авто</div><div class="legend-item"><div class="legend-dot interest"></div>Проценты</div><div class="legend-item"><div class="legend-dot insurance"></div>Страховка</div><div class="legend-item"><div class="legend-dot other"></div>Прочее</div></div></div>
+                <div class="comparison-section" id="buy_compareSection" style="display: none;"><div class="section-title">⚖️ Кредит vs Наличные</div><div class="compare-grid" id="buy_compareGrid"></div></div>
+                <div class="amortization-section" id="buy_amortSection" style="display: none;"><div class="amort-toggle" id="buy_amortToggle" onclick="toggleAmortization('buy')"><span>📅 График платежей</span><span class="arrow">▼</span></div><div class="table-wrapper" id="buy_amortTableWrapper"><div class="table-scroll"><table class="data-table"><thead><tr><th>№</th><th>Платёж</th><th>Долг</th><th>Проценты</th><th>Остаток</th></tr></thead><tbody id="buy_amortBody"></tbody></table></div></div></div>
+                <div class="btn-group"><button class="btn btn-primary" onclick="calculate()">🔄 Пересчитать</button><button class="btn btn-accent" onclick="window.print()">🖨️ Печать</button><button class="btn btn-secondary" onclick="resetForm('buy')">🗑️ Сброс</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: SELL -->
+    <div class="tab-content" id="tab-sell">
+        <div class="main-grid">
+            <div>
+                <div class="card">
+                    <div class="card-title"><div class="icon icon-teal">🏷️</div>Параметры продажи</div>
+                    <div class="form-group"><label>Цена продажи <span class="value-display" id="sell_priceDisplay">0 ₽</span></label><div class="input-wrapper"><input type="number" id="sell_price" placeholder="0" min="0" step="10000" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>Цена покупки (изначальная) <span class="value-display" id="sell_buyPriceDisplay">0 ₽</span></label><div class="input-wrapper"><input type="number" id="sell_buyPrice" placeholder="0" min="0" step="10000" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Год покупки</label><input type="number" id="sell_buyYear" placeholder="2020" min="1990" max="2026" step="1"></div>
+                        <div class="form-group"><label>Срок владения <span class="value-display" id="sell_ownedDisplay">—</span></label><input type="number" id="sell_owned" placeholder="Автоматически" min="0" max="30" step="1" style="opacity: 0.7;"></div>
+                    </div>
+                    <div class="toggle-group" onclick="toggleOption('sell_autoOwned')"><div class="toggle-label">🤖 Считать срок автоматически</div><div class="toggle-switch"><input type="checkbox" id="sell_autoOwned" checked><span class="toggle-slider"></span></div></div>
+                </div>
+                <div class="card" style="margin-top: 24px;">
+                    <div class="card-title"><div class="icon icon-orange">💸</div>Расходы при продаже</div>
+                    <div class="form-group"><label>Комиссия площадки/агента (%)</label><div class="input-wrapper"><input type="number" id="sell_commissionPercent" placeholder="0" min="0" max="50" step="0.5" class="has-suffix"><span class="suffix">%</span></div></div>
+                    <div class="form-group"><label>Подготовка (детейлинг, фото, реклама)</label><div class="input-wrapper"><input type="number" id="sell_prep" placeholder="0" min="0" step="500" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>Прочие расходы</label><div class="input-wrapper"><input type="number" id="sell_otherCost" placeholder="0" min="0" step="500" class="has-suffix"><span class="suffix">₽</span></div></div>
+                    <div class="form-group"><label>Метод вычета НДФЛ</label>
+                        <select id="sell_deduction">
+                            <option value="auto">Автоматически (выгодный)</option>
+                            <option value="standard">Стандартный (минус 250 000 ₽)</option>
+                            <option value="expense">По расходам (покупка + улучшения)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="card results-card" id="sell_resultsCard">
+                    <div class="card-title"><div class="icon icon-red">📊</div>Финансовый итог</div>
+                    <div id="sell_placeholder" class="empty-state"><div class="icon">📝</div><p>Укажите цену продажи и покупки для расчёта</p></div>
+                    <div class="results-grid" id="sell_resultsGrid" style="display: none;"></div>
+                    <div class="tax-section" id="sell_taxSection" style="display: none;"><div class="section-title">📑 Налоговый расчёт (НДФЛ 13%)</div><div id="sell_taxInfo" style="padding: 16px; background: var(--bg-input); border-radius: 12px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;"></div></div>
+                    <div class="progress-section" id="sell_progressSection" style="display: none;"><div class="section-title">💵 Распределение выручки</div><div class="progress-bar-container" id="sell_progressBar"></div><div class="progress-legend"><div class="legend-item"><div class="legend-dot price"></div>Изначальная стоимость</div><div class="legend-item"><div class="legend-dot costs"></div>Расходы на продажу</div><div class="legend-item"><div class="legend-dot tax"></div>Налог</div><div class="legend-item"><div class="legend-dot other"></div>Чистая прибыль</div></div></div>
+                    <div class="comparison-section" id="sell_compareSection" style="display: none;"><div class="section-title">⚖️ Сценарии</div><div class="compare-grid" id="sell_compareGrid"></div></div>
+                    <div class="btn-group"><button class="btn btn-primary" onclick="calculate()">🔄 Пересчитать</button><button class="btn btn-accent" onclick="window.print()">🖨️ Печать</button><button class="btn btn-secondary" onclick="resetForm('sell')">🗑️ Сброс</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: PARTS -->
+    <div class="tab-content" id="tab-parts">
+        <div class="main-grid">
+            <div class="card">
+                <div class="card-title"><div class="icon icon-blue">📦</div>Покупка деталей (улучшения)</div>
+                <div id="buyPartsList"></div>
+                <button class="btn btn-secondary" onclick="addPart('buy')" style="margin-top:12px; width:100%">+ Добавить деталь</button>
+            </div>
+            <div class="card">
+                <div class="card-title"><div class="icon icon-green">💰</div>Продажа запчастей</div>
+                <div id="sellPartsList"></div>
+                <button class="btn btn-secondary" onclick="addPart('sell')" style="margin-top:12px; width:100%">+ Добавить запчасть</button>
+            </div>
+            <div class="card results-card">
+                <div class="card-title"><div class="icon icon-orange">📊</div>Итог по деталям</div>
+                <div class="parts-summary" id="partsSummary">
+                    <div class="summary-item"><div class="s-label">Затраты на улучшения</div><div class="s-val buy" id="partsBuyTotal">0 ₽</div></div>
+                    <div class="summary-item"><div class="s-label">Выручка от запчастей</div><div class="s-val sell" id="partsSellTotal">0 ₽</div></div>
+                    <div class="summary-item"><div class="s-label">Чистый баланс</div><div class="s-val net" id="partsNetTotal">0 ₽</div></div>
+                </div>
+                <p style="margin-top:14px; font-size:0.8rem; color:var(--text-muted); text-align:center;">
+                    📌 Затраты учитываются в бюджете покупки. Выручка добавляется к доходу при продаже.
+                </p>
+                <div class="btn-group" style="justify-content: center; margin-top: 16px;">
+                    <button class="btn btn-accent" onclick="calculate()">🔄 Обновить расчёты</button>
+                    <button class="btn btn-secondary" onclick="clearParts()">🗑️ Очистить список</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СПРАВКА -->
+    <div class="help-section" id="helpSection">
+        <div class="help-header" onclick="toggleHelp()">
+            <h3>📖 Справка по использованию</h3>
+            <button class="help-toggle-btn" id="helpBtn">Развернуть</button>
+        </div>
+        <div class="help-content" id="helpContent">
+            <div class="help-grid" id="helpGrid"></div>
+        </div>
+    </div>
+</div>
+<script src="assets/scripts/script.js"></script>
+</body>
+</html>
